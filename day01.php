@@ -10,8 +10,9 @@ echo "Part 2 actual: " . compute(input(), true) . PHP_EOL;
 
 function compute(string $input, bool $leastCommon = false): int
 {
-    $ids = array_map('intval', preg_split('/\s+/', trim($input), -1, PREG_SPLIT_NO_EMPTY));
+    $ids = array_map('intval', explode("\n", trim($input)));
     $frequencies = array_count_values($ids);
+
     if ($leastCommon) {
         asort($frequencies, SORT_NUMERIC);
     } else {
