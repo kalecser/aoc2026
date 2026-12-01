@@ -14,9 +14,9 @@ function compute(string $input, bool $leastCommon = false): int
     $frequencies = array_count_values($ids);
 
     if ($leastCommon) {
-        asort($frequencies, SORT_NUMERIC);
+        asort($frequencies);
     } else {
-        arsort($frequencies, SORT_NUMERIC);
+        arsort($frequencies);
     }
     $ids = array_keys($frequencies);
 
