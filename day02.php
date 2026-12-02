@@ -46,12 +46,10 @@ function rearrange(string $input): string
 
 function compute(string $input): int
 {
-    $program = trim($input);
     $current = 'r';
     $distance = 0;
 
-    for ($i = 0, $length = strlen($program); $i < $length; $i++) {
-        $next = $program[$i];
+    foreach (str_split(trim($input)) as $next) {
         $distance += DISTANCES[$current][$next];
         $current = $next;
     }
